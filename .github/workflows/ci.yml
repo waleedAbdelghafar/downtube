@@ -19,6 +19,13 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+        with:
+          # the default package list includes the retired "tools" package, which
+          # sdkmanager 16.0 no longer knows, so it fails; ask only for platform-tools
+          packages: platform-tools
+
+      - name: Android SDK platforms and build-tools
+        run: sdkmanager --install "platforms;android-33" "build-tools;33.0.2" > /dev/null
 
       - name: Gradle cache
         uses: actions/cache@v4
