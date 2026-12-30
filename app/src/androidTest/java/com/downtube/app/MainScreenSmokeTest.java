@@ -81,6 +81,10 @@ public class MainScreenSmokeTest {
                     assertEquals("chip " + i + " wrapped onto a second row",
                             rowTop, group.getChildAt(i).getTop());
                 }
+                View scroll = (View) group.getParent();
+                assertTrue("video chips are " + group.getWidth() + "px wide but only "
+                                + scroll.getWidth() + "px are visible, so the last chip is cut off",
+                        group.getWidth() <= scroll.getWidth());
             });
             onView(withId(R.id.segAudio)).perform(click());
             onView(withId(R.id.audioChips)).check((view, noViewFoundException) -> {
@@ -91,6 +95,10 @@ public class MainScreenSmokeTest {
                     assertEquals("audio chip " + i + " wrapped onto a second row",
                             rowTop, group.getChildAt(i).getTop());
                 }
+                View scroll = (View) group.getParent();
+                assertTrue("audio chips are " + group.getWidth() + "px wide but only "
+                                + scroll.getWidth() + "px are visible, so the last chip is cut off",
+                        group.getWidth() <= scroll.getWidth());
             });
         }
     }

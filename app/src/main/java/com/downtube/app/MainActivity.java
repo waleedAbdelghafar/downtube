@@ -88,6 +88,7 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         buildChips();
         wireClicks();
         renderHistory();
+        setMode(false);   // the audio row must start hidden, not just after the first click
         applyState(DownloadController.get().getState());
     }
 
@@ -166,7 +167,7 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         chip.setChecked(checked);
         chip.setCheckedIconVisible(false);
         chip.setChipStrokeWidth(0f);
-        chip.setChipMinHeight(dp(38));
+        chip.setChipMinHeight(dp(34));
         chip.setEnsureMinTouchTargetSize(false);
         chip.setChipBackgroundColor(new ColorStateList(
                 new int[][]{{android.R.attr.state_checked}, {}},
@@ -177,7 +178,11 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
                 new int[]{ContextCompat.getColor(this, R.color.white),
                         ContextCompat.getColor(this, R.color.ink2)}));
         chip.setTypeface(ResourcesCompat.getFont(this, R.font.tajawal_bold));
-        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        chip.setChipStartPadding(dp(10));
+        chip.setChipEndPadding(dp(10));
+        chip.setTextStartPadding(dp(0));
+        chip.setTextEndPadding(dp(0));
         chip.setShapeAppearanceModel(chip.getShapeAppearanceModel().toBuilder()
                 .setAllCornerSizes(dp(22))
                 .build());
