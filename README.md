@@ -14,9 +14,9 @@
 
 ## البناء
 
-    ./gradlew assembleRelease
+    gradle assembleRelease     # أو: gradle test لو عايز تشغّل الاختبارات
 
-يحتاج Android SDK 33 و build-tools 33.0.2 و JDK 17.
+محتاج Gradle 7.6.4 (الريبو مش فيه wrapper) و Android Gradle Plugin 7.4.2 و Android SDK 33 و build-tools 33.0.2 و JDK 17.
 التوقيع بيقرأ إعداداته من ملف خارج الشجرة (`/workspace/keys/downtube.properties`) — مفيش مفاتيح توقيع في الريبو، ومحدش يقدر يبني نسخة متطابقة التوقيع من غيرها.
 
 ## المحرك والرخصة
