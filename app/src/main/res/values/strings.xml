@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DownTube</string>
+    <string name="screen_title">تحميل من يوتيوب</string>
+    <string name="link_label">لينك الفيديو</string>
+    <string name="hint_link">الصق لينك الفيديو هنا</string>
+    <string name="paste">لصق</string>
+    <string name="kind_label">نوع التحميل</string>
+    <string name="seg_video">فيديو</string>
+    <string name="seg_audio">صوت MP3</string>
+    <string name="quality_video">الجودة</string>
+    <string name="quality_audio">جودة الصوت</string>
+    <string name="save_label">مكان الحفظ</string>
+    <string name="save_path">التنزيلات / YouTube</string>
+    <string name="save_path_docs">المستندات / YouTube</string>
+    <string name="change">تغيير</string>
+    <string name="download">تحميل</string>
+    <string name="download_hint">يبدأ التحميل فورًا بمجرد الضغط</string>
+    <string name="downloading">جاري التحميل…</string>
+    <string name="cancel">إلغاء</string>
+    <string name="last_downloads">آخر التحميلات</string>
+    <string name="no_downloads">لسه مفيش تحميلات</string>
+    <string name="empty_history">أول ما تحمّل حاجة هتظهر هنا</string>
+    <string name="menu">قائمة</string>
+    <string name="menu_update_engine">تحديث المحرك</string>
+    <string name="menu_about">عن التطبيق</string>
+    <string name="updating_engine">بيحدّث المحرك…</string>
+    <string name="engine_updated">المحرك اتحدّث</string>
+    <string name="engine_uptodate">المحرك محدّث بالفعل</string>
+    <string name="engine_failed">مش قادر أحدّث المحرك. اتأكد من النت وجرب تاني.</string>
+    <string name="link_empty">الصق لينك فيديو الأول</string>
+    <string name="link_bad">اللينك مش مفهوم. جرب لينك يوتيوب كامل.</string>
+    <string name="fetching">بجيب بيانات الفيديو…</string>
+    <string name="fetch_failed">مش قادر أجيب بيانات الفيديو. اتأكد من اللينك والنت.</string>
+    <string name="saved_to">تم الحفظ في: %1$s</string>
+    <string name="done_toast">تم الحفظ في التنزيلات / YouTube</string>
+    <string name="cancelled">اتلغى التحميل</string>
+    <string name="error_generic">التحميل فشل. جرب تاني أو حدّث المحرك.</string>
+    <string name="error_no_space">المساحة على الموبايل مش كفاية.</string>
+    <string name="notif_channel">التحميلات</string>
+    <string name="notif_channel_desc">بيان بتحميل الفيديوهات والصوت</string>
+    <string name="notif_title">DownTube — جاري التحميل</string>
+    <string name="choose_folder">مكان الحفظ</string>
+    <string name="about_text">DownTube\n\nبيحمّل فيديو أو صوت MP3 من يوتيوب ويحفظه على الموبايل.\nمن غير إعلانات ولا اشتراك.\n\nالمحرك: yt-dlp + ffmpeg (youtubedl-android، رخصة GPL-3.0).</string>
+    <string name="ok">تمام</string>
+    <string name="removing">…</string>
+</resources>
