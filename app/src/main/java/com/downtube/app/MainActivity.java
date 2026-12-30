@@ -179,8 +179,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
                         ContextCompat.getColor(this, R.color.ink2)}));
         chip.setTypeface(ResourcesCompat.getFont(this, R.font.tajawal_bold));
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        chip.setChipStartPadding(dp(10));
-        chip.setChipEndPadding(dp(10));
+        chip.setChipStartPadding(dp(9));
+        chip.setChipEndPadding(dp(9));
         chip.setTextStartPadding(dp(0));
         chip.setTextEndPadding(dp(0));
         chip.setShapeAppearanceModel(chip.getShapeAppearanceModel().toBuilder()

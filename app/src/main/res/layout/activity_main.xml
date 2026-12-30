@@ -246,7 +246,7 @@
                                 android:layout_height="wrap_content"
                                 app:singleLine="true"
                                 app:singleSelection="true"
-                                app:chipSpacingHorizontal="4dp"/>
+                                app:chipSpacingHorizontal="2dp"/>
                         </HorizontalScrollView>
 
                         <HorizontalScrollView
@@ -264,7 +264,7 @@
                                 android:layout_height="wrap_content"
                                 app:singleLine="true"
                                 app:singleSelection="true"
-                                app:chipSpacingHorizontal="4dp"/>
+                                app:chipSpacingHorizontal="2dp"/>
                         </HorizontalScrollView>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
