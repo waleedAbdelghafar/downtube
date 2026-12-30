@@ -66,6 +66,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
     private ProgressBar progBar;
     private ChipGroup videoChips;
     private ChipGroup audioChips;
+    private View videoChipsScroll;
+    private View audioChipsScroll;
     private LinearLayout historyList;
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -124,6 +126,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         progBar = findViewById(R.id.progBar);
         videoChips = findViewById(R.id.videoChips);
         audioChips = findViewById(R.id.audioChips);
+        videoChipsScroll = findViewById(R.id.videoChipsScroll);
+        audioChipsScroll = findViewById(R.id.audioChipsScroll);
         historyList = findViewById(R.id.historyList);
     }
 
@@ -162,7 +166,7 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         chip.setChecked(checked);
         chip.setCheckedIconVisible(false);
         chip.setChipStrokeWidth(0f);
-        chip.setChipMinHeight(dp(40));
+        chip.setChipMinHeight(dp(38));
         chip.setEnsureMinTouchTargetSize(false);
         chip.setChipBackgroundColor(new ColorStateList(
                 new int[][]{{android.R.attr.state_checked}, {}},
@@ -173,7 +177,7 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
                 new int[]{ContextCompat.getColor(this, R.color.white),
                         ContextCompat.getColor(this, R.color.ink2)}));
         chip.setTypeface(ResourcesCompat.getFont(this, R.font.tajawal_bold));
-        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         chip.setShapeAppearanceModel(chip.getShapeAppearanceModel().toBuilder()
                 .setAllCornerSizes(dp(22))
                 .build());
@@ -223,8 +227,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         segAudio.setTextColor(ContextCompat.getColor(this, audio ? R.color.accent : R.color.ink2));
         segVideo.setTextColor(ContextCompat.getColor(this, audio ? R.color.ink2 : R.color.accent));
         qualityLabel.setText(audio ? R.string.quality_audio : R.string.quality_video);
-        audioChips.setVisibility(audio ? View.VISIBLE : View.GONE);
-        videoChips.setVisibility(audio ? View.GONE : View.VISIBLE);
+        audioChipsScroll.setVisibility(audio ? View.VISIBLE : View.GONE);
+        videoChipsScroll.setVisibility(audio ? View.GONE : View.VISIBLE);
     }
 
     private void pasteFromClipboard() {
@@ -398,6 +402,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         segAudio.setEnabled(!busy);
         videoChips.setEnabled(!busy);
         audioChips.setEnabled(!busy);
+        videoChipsScroll.setEnabled(!busy);
+        audioChipsScroll.setEnabled(!busy);
         for (int i = 0; i < videoChips.getChildCount(); i++) {
             videoChips.getChildAt(i).setEnabled(!busy);
         }
@@ -410,6 +416,8 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         segAudio.setAlpha(alpha);
         videoChips.setAlpha(alpha);
         audioChips.setAlpha(alpha);
+        videoChipsScroll.setAlpha(alpha);
+        audioChipsScroll.setAlpha(alpha);
         if (!busy) {
             progStatus.setText(R.string.downloading);
         }

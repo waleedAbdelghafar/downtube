@@ -34,15 +34,11 @@
             android:contentDescription="@string/menu"/>
     </FrameLayout>
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <androidx.core.widget.NestedScrollView
+    <androidx.core.widget.NestedScrollView
             android:id="@+id/scroll"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:fillViewport="true"
             android:clipToPadding="false">
 
@@ -53,7 +49,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:paddingTop="16dp"
-                android:paddingBottom="150dp">
+                android:paddingBottom="16dp">
 
                 <!-- link -->
                 <com.google.android.material.card.MaterialCardView
@@ -236,22 +232,40 @@
                             android:textSize="15sp"
                             android:fontFamily="@font/tajawal_medium"/>
 
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/videoChips"
+                        <HorizontalScrollView
+                            android:id="@+id/videoChipsScroll"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            app:singleSelection="true"
-                            app:chipSpacingHorizontal="8dp"/>
+                            android:scrollbars="none"
+                            android:fillViewport="false">
 
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/audioChips"
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/videoChips"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:singleLine="true"
+                                app:singleSelection="true"
+                                app:chipSpacingHorizontal="6dp"/>
+                        </HorizontalScrollView>
+
+                        <HorizontalScrollView
+                            android:id="@+id/audioChipsScroll"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:visibility="gone"
-                            app:singleSelection="true"
-                            app:chipSpacingHorizontal="8dp"/>
+                            android:scrollbars="none"
+                            android:fillViewport="false">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/audioChips"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:visibility="gone"
+                                app:singleLine="true"
+                                app:singleSelection="true"
+                                app:chipSpacingHorizontal="6dp"/>
+                        </HorizontalScrollView>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -418,9 +432,9 @@
                         android:paddingBottom="6dp"/>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-        <LinearLayout
+    <LinearLayout
             android:id="@+id/bottomBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -460,5 +474,4 @@
                 android:textColor="@color/muted"
                 android:textSize="13sp"/>
         </LinearLayout>
-    </FrameLayout>
 </LinearLayout>
