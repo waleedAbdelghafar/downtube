@@ -57,31 +57,10 @@ jobs:
           profile: pixel_5
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # the emulator runner executes this one line per shell, so shell variables
+          # do not survive from one line to the next: keep the whole script on one line
           script: |
-            set +e
-            adb shell settings put global hide_error_dialogs 1 || true
-            # the app has to be installed before it can be photographed; the
-            # instrumentation step below would install it, but that is too late
-            APP_APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
-            echo "installing $APP_APK"
-            adb install -r -t "$APP_APK"
-            adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity
-            # wait until the app really owns the screen, otherwise the shot is the launcher
-            for i in $(seq 1 15); do
-              FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
-              echo "focus: $FOCUS"
-              case "$FOCUS" in *com.downtube.app*) break;; esac
-              sleep 2
-            done
-            sleep 2
-            adb exec-out screencap -p > screenshot-main.png
-            ./gradlew connectedDebugAndroidTest --stacktrace
-            TEST_EXIT=$?
-            adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity
-            sleep 3
-            adb exec-out screencap -p > screenshot-after-tests.png
-            adb shell dumpsys activity top > activity-state.txt || true
-            exit $TEST_EXIT
+            set +e; APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1); [ -n "$APK" ] || APK=$(find app/build/outputs/apk -name '*.apk' | head -1); echo "installing $APK"; adb install -r -t "$APK"; adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity; sleep 6; echo "focus: $(adb shell dumpsys window | grep -m1 mCurrentFocus)"; adb exec-out screencap -p > screenshot-main.png; ./gradlew connectedDebugAndroidTest --stacktrace; RC=$?; adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity; sleep 3; adb exec-out screencap -p > screenshot-after-tests.png; adb shell dumpsys activity top > activity-state.txt; echo "instrumentation exit=$RC"; exit $RC
 
       - name: Upload screenshots and test report
         if: always()
