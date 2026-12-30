@@ -41,6 +41,13 @@ jobs:
       - name: Build emulator (x86_64) debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
       - name: Instrumentation test on an emulator, plus screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
