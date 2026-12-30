@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+
+      - name: JVM unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Build emulator (x86_64) debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Instrumentation test on an emulator, plus screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set +e
+            adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity
+            sleep 5
+            adb exec-out screencap -p > screenshot-main.png
+            ./gradlew connectedDebugAndroidTest --stacktrace
+            TEST_EXIT=$?
+            adb shell am start -W -n com.downtube.app.debug/com.downtube.app.MainActivity
+            sleep 3
+            adb shell input tap 540 1200 || true
+            sleep 2
+            adb exec-out screencap -p > screenshot-after-tests.png
+            adb shell dumpsys activity top > activity-state.txt || true
+            exit $TEST_EXIT
+
+      - name: Upload screenshots and test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: downtube-ci-${{ github.run_number }}
+          path: |
+            screenshot-main.png
+            screenshot-after-tests.png
+            activity-state.txt
+            app/build/reports/androidTests/connected/**
+            app/build/outputs/androidTest-results/**
+            app/build/test-results/**
+          if-no-files-found: warn
+          retention-days: 14
