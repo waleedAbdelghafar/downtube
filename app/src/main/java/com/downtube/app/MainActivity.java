@@ -45,6 +45,8 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity implements DownloadController.Listener {
 
     private static final int REQ_NOTIFICATIONS = 41;
+    private static final int REQ_STORAGE = 42;
+    private boolean pendingDownload;
     private static final long FETCH_DEBOUNCE_MS = 700;
 
     private EditText linkInput;
@@ -312,11 +314,24 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
         if (DownloadController.get().isBusy()) {
             return;
         }
+        if (needsStoragePermission()) {
+            pendingDownload = true;
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_STORAGE);
+            return;
+        }
         askNotificationPermissionIfNeeded();
         File dir = Prefs.dir(this);
         DownloadOptions options = audioMode ? DownloadOptions.audio(audioKbps)
                 : DownloadOptions.video(videoHeight);
         DownloadController.get().start(this, url, options, dir, videoTitle);
+    }
+
+    /** Android 7 to 9 need the storage permission before we can write into Download/. */
+    private boolean needsStoragePermission() {
+        return Build.VERSION.SDK_INT <= Build.VERSION_CODES.P
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED;
     }
 
     private void askNotificationPermissionIfNeeded() {
@@ -507,5 +522,16 @@ public class MainActivity extends AppCompatActivity implements DownloadControlle
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         // The download works without the notification; it just runs silently in the background.
+        if (requestCode == REQ_STORAGE) {
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (granted && pendingDownload) {
+                pendingDownload = false;
+                startDownload();
+            } else if (!granted) {
+                pendingDownload = false;
+                snack(getString(R.string.need_storage));
+            }
+        }
     }
 }

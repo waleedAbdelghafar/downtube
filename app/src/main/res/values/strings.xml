@@ -42,6 +42,7 @@
     <string name="notif_title">DownTube — جاري التحميل</string>
     <string name="choose_folder">مكان الحفظ</string>
     <string name="about_text">DownTube\n\nبيحمّل فيديو أو صوت MP3 من يوتيوب ويحفظه على الموبايل.\nمن غير إعلانات ولا اشتراك.\n\nالمحرك: yt-dlp + ffmpeg (youtubedl-android، رخصة GPL-3.0).</string>
+    <string name="need_storage">التطبيق محتاج إذن التخزين عشان يحفظ الملف في التنزيلات.</string>
     <string name="ok">تمام</string>
     <string name="removing">…</string>
 </resources>
